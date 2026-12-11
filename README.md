@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI-Powered IT Helpdesk Assistant
 
 A complete, beginner-friendly full-stack **IT Helpdesk Assistant** web application built with **React (Vite + Tailwind CSS)**, **Node.js + Express**, **MongoDB Atlas**, **Redis**, **Google Gemini AI with Simple RAG**, **Jest + Supertest**, **GitHub Actions CI/CD**, and **Render** deployment configuration.
@@ -310,3 +311,6 @@ Add these under **GitHub Repository -> Settings -> Secrets and variables -> Acti
    - **Destination:** `/index.html`
    - **Action:** `Rewrite`
 6. Deploy and update `FRONTEND_URL` in the backend service if your frontend URL changed.
+=======
+# it-help-desk
+>>>>>>> 694c6980c1808ddeae6d69fd9f26ed7ff00f72b3
