@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Wi-Fi Connection Problems Troubleshooting Guide",
+    "category": "Network",
+    "tags": ["wifi", "wireless", "internet", "disconnect", "no internet", "ssid", "router"],
+    "content": "Users often experience dropped Wi-Fi connections, 'No Internet, Secured' status, or inability to see corporate wireless networks. This guide walks through verifying the wireless adapter, renewing the IP configuration, and resetting network settings.",
+    "steps": [
+      "Toggle Airplane Mode off, and verify the physical Wi-Fi switch or keyboard Fn Wi-Fi key is enabled.",
+      "Disconnect from the Wi-Fi network, click 'Forget Network', then reconnect and re-enter the password.",
+      "Restart your router/modem (for home/remote users) by unplugging it for 30 seconds.",
+      "Open Command Prompt as Administrator and run: ipconfig /release followed by ipconfig /renew and ipconfig /flushdns.",
+      "Open Device Manager -> Network Adapters, right-click your Wireless Adapter, and select Update Driver or Disable/Enable.",
+      "If the issue persists only on corporate Wi-Fi, escalate to IT Support to verify your MAC address and RADIUS authentication."
+    ]
+  },
+  {
+    "title": "Windows Startup and Boot Problems Guide",
+    "category": "OS & Performance",
+    "tags": ["windows", "startup", "boot", "blue screen", "bsod", "stuck", "black screen", "restart"],
+    "content": "Windows startup failures include boot loops, Automatic Repair screens, black screens after login, or Blue Screen of Death (BSOD) errors caused by corrupted system files, bad updates, or faulty drivers.",
+    "steps": [
+      "Disconnect all non-essential USB drives, external hard disks, and docking stations, then reboot.",
+      "Force-boot into Windows Recovery Environment (WinRE) by holding Power for 10 seconds during startup three times.",
+      "In WinRE, go to Troubleshoot -> Advanced Options -> Startup Repair and let Windows attempt automatic fixes.",
+      "If a recent Windows Update triggered the issue, choose Troubleshoot -> Advanced Options -> Uninstall Updates.",
+      "Open Command Prompt from WinRE and run: sfc /scannow and chkdsk C: /f /r to repair corrupted boot or system files.",
+      "Try booting into Safe Mode (Startup Settings -> Press 4) to roll back recently installed drivers."
+    ]
+  },
+  {
+    "title": "Printer Not Responding or Offline Troubleshooting",
+    "category": "Hardware",
+    "tags": ["printer", "printing", "offline", "spooler", "queue", "stuck", "paper jam"],
+    "content": "When a network or USB printer shows as Offline, Not Responding, or has print jobs stuck in the queue, the issue is usually related to the Print Spooler service, network IP mismatch, or paper/tray sensors.",
+    "steps": [
+      "Verify the printer is powered on, has paper loaded, and displays no paper jam or low-toner warning lights.",
+      "Check that the USB cable is firmly seated or that the printer and computer are on the same office/Wi-Fi subnet.",
+      "Open Windows Services (services.msc), locate 'Print Spooler', right-click and select Restart.",
+      "Open Settings -> Bluetooth & Devices -> Printers & Scanners, open the Print Queue, and cancel all stuck documents.",
+      "Ensure 'Use Printer Offline' is unchecked in the printer queue menu.",
+      "Remove the printer and re-add it using its IP address or contact IT Support to reinstall the correct driver."
+    ]
+  },
+  {
+    "title": "Network Connection Errors and DNS Resolution Guide",
+    "category": "Network",
+    "tags": ["network", "ethernet", "dns", "vpn", "ping", "ip", "connection error", "timeout"],
+    "content": "General network connection errors such as 'DNS Server Not Responding', 'ERR_CONNECTION_TIMED_OUT', or Ethernet showing 'Unidentified Network' prevent access to internal apps and external websites.",
+    "steps": [
+      "Check physical Ethernet cable connections and confirm the link LED on the port is blinking.",
+      "If using corporate VPN, disconnect and reconnect VPN, or test connectivity with VPN disabled to isolate the fault.",
+      "Open Command Prompt and run 'ping 8.8.8.8' and 'ping google.com' to check whether the issue is general routing or DNS.",
+      "Flush DNS and reset Winsock by running: ipconfig /flushdns, netsh winsock reset, and netsh int ip reset, then reboot.",
+      "Check Proxy Settings (Settings -> Network & Internet -> Proxy) and disable unintended manual proxy servers.",
+      "Contact IT Helpdesk if internal intranet resources remain unreachable after resetting DNS."
+    ]
+  },
+  {
+    "title": "Software Installation Failures and Permission Errors",
+    "category": "Software",
+    "tags": ["software", "install", "installation", "msi", "exe", "admin", "error", "failed", "update"],
+    "content": "Software installations can fail due to missing administrator privileges, corrupted installer files, pending Windows restarts, or conflicts with older application versions or antivirus software.",
+    "steps": [
+      "Save your work and restart the computer to clear any pending Windows Update locks.",
+      "Right-click the installer (.exe or .msi) and select 'Run as administrator' (or request IT elevation if prompted).",
+      "Verify that you have sufficient free disk space (at least 2 GB recommended) on the C: drive.",
+      "Uninstall any older or partially installed version of the software via Control Panel -> Programs and Features.",
+      "Re-download the installer from the official Software Center or vendor portal to rule out a corrupted download.",
+      "If Microsoft Store or enterprise apps fail, run the Windows Program Install and Uninstall Troubleshooter or raise a ticket."
+    ]
+  },
+  {
+    "title": "Login, Account Lockout, and Password Reset Guide",
+    "category": "Account & Access",
+    "tags": ["login", "password", "locked", "account", "mfa", "2fa", "sso", "authentication", "sign in"],
+    "content": "Employees locked out of Windows, Microsoft 365, SSO, or internal portals typically face expired passwords, failed MFA prompts, Caps Lock mistakes, or cached credential mismatches.",
+    "steps": [
+      "Verify Caps Lock and Num Lock status, and confirm your keyboard layout language is correct.",
+      "Wait 15 minutes if your account was temporarily locked due to multiple incorrect password attempts.",
+      "Use the Self-Service Password Reset (SSPR) portal to reset an expired or forgotten password.",
+      "If MFA / Authenticator prompts are not arriving, check phone internet connectivity and sync time inside the Authenticator app.",
+      "Open Windows Credential Manager and remove stale saved passwords for Microsoft, VPN, or network drives.",
+      "If you are still locked out after 15 minutes, submit an Account & Access support ticket for manual IT unlock."
+    ]
+  },
+  {
+    "title": "System Performance Issues, Slow PC, and High CPU/RAM",
+    "category": "OS & Performance",
+    "tags": ["slow", "performance", "lag", "freeze", "cpu", "ram", "memory", "disk", "fan"],
+    "content": "Sluggish performance, freezing apps, loud fan noise, and 100% CPU, Memory, or Disk usage are commonly caused by heavy background apps, too many browser tabs, low storage, or pending reboots.",
+    "steps": [
+      "Press Ctrl + Shift + Esc to open Task Manager and sort processes by CPU, Memory, and Disk to identify resource hogs.",
+      "Close unused browser tabs and restart memory-heavy applications such as Teams, Chrome, or Docker.",
+      "Check Startup Apps in Task Manager and disable non-essential applications from launching at boot.",
+      "Ensure at least 15% of your system drive (C:) is free; run Disk Cleanup or Storage Sense to remove temp files.",
+      "Check Windows Update and restart your computer (avoid relying only on Sleep for weeks).",
+      "Run a full security scan with Windows Defender to ensure no malware is consuming background resources."
+    ]
+  },
+  {
+    "title": "Web Browser Errors, Cache Issues, and Page Not Loading",
+    "category": "Email & Browser",
+    "tags": ["browser", "chrome", "edge", "cache", "cookies", "ssl", "certificate", "404", "500", "extension"],
+    "content": "Browser issues like pages failing to load, infinite login loops, SSL certificate warnings, or broken web dashboards are frequently caused by corrupted cache/cookies, outdated browsers, or conflicting extensions.",
+    "steps": [
+      "Test the webpage in an Incognito / InPrivate window (Ctrl + Shift + N) to check if extensions or cached cookies are the cause.",
+      "Clear browser cache and cookies for the affected site (Settings -> Privacy and Security -> Clear browsing data).",
+      "Disable ad-blockers or recently added browser extensions temporarily and reload the page.",
+      "Verify your computer's date and time are set to automatic, as wrong clocks trigger SSL certificate errors.",
+      "Update Chrome or Edge to the latest version via Settings -> About and relaunch the browser.",
+      "Try opening the web app in an alternate browser (Edge vs Chrome) and report persistent 500 errors to IT Support."
+    ]
+  },
+  {
+    "title": "Corporate VPN Connection and Remote Access Errors",
+    "category": "Network",
+    "tags": ["vpn", "remote", "cisco", "anyconnect", "wireguard", "forticlient", "tunnel", "timeout"],
+    "content": "Remote employees may see VPN authentication failures, certificate errors, or connected VPNs that fail to reach internal company servers.",
+    "steps": [
+      "Confirm you have a working internet connection before launching the VPN client.",
+      "Approve the Multi-Factor Authentication (MFA) push notification on your mobile device within 30 seconds.",
+      "Close and reopen the VPN client completely from the system tray, then reconnect.",
+      "Switch from public Wi-Fi to a trusted network or mobile hotspot, as some hotel/public Wi-Fi blocks VPN ports.",
+      "Restart your computer if the virtual VPN network adapter shows a conflict or stuck state.",
+      "Create a ticket with your VPN error code if certificates appear expired."
+    ]
+  },
+  {
+    "title": "Outlook and Corporate Email Sync Problems",
+    "category": "Email & Browser",
+    "tags": ["outlook", "email", "mail", "sync", "send", "receive", "attachment", "inbox"],
+    "content": "When Microsoft Outlook or webmail stops sending/receiving emails, shows 'Disconnected', or gets stuck on 'Updating Inbox', credential prompts or oversized OST cache files are often responsible.",
+    "steps": [
+      "Check the bottom-right status bar in Outlook: if it says 'Working Offline', go to the Send/Receive tab and toggle 'Work Offline' off.",
+      "Sign in to Outlook on the Web (OWA) to confirm whether the issue is your mailbox or the desktop Outlook app.",
+      "Verify your account password hasn't recently expired and re-enter credentials if prompted.",
+      "Start Outlook in Safe Mode (hold Ctrl while clicking Outlook, or run 'outlook.exe /safe') to rule out broken add-ins.",
+      "Clear the Outlook RoamCache or rebuild your mail profile via Control Panel -> Mail -> Show Profiles.",
+      "If large attachments fail to send, compress files or share via OneDrive/SharePoint link instead."
+    ]
+  }
+]

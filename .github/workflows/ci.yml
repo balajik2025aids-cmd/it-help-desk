@@ -1,0 +1,66 @@
+name: CI/CD Pipeline - IT Helpdesk Assistant
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-and-build:
+    name: Lint, Test Backend & Build Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Install frontend dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Run ESLint on backend
+        working-directory: ./backend
+        run: npm run lint
+
+      - name: Run ESLint on frontend
+        working-directory: ./frontend
+        run: npm run lint
+
+      - name: Run Jest tests and generate coverage report
+        working-directory: ./backend
+        env:
+          NODE_ENV: test
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: npm run test:coverage
+
+      - name: Upload Jest coverage report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-report
+          path: backend/coverage
+
+      - name: Build React frontend
+        working-directory: ./frontend
+        env:
+          VITE_API_BASE_URL: /api
+        run: npm run build
+
+      - name: Pipeline Status Summary
+        if: success()
+        run: echo "All lint checks, Jest tests, coverage generation, and React frontend build succeeded!"
